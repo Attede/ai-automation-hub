@@ -292,7 +292,36 @@ to someone producing a real YouTube video.
 
         try:
             with st.spinner("Creating your YouTube content..."):
-                youtube_result = ask_gemini(youtube_prompt)
+                research_data = research_topic(f"{niche}: {video_topic}")
+
+research_sources = research_data.get("results", [])
+
+research_context = "\n\n".join(
+    [
+        f"Title: {item.get('title', '')}\n"
+        f"URL: {item.get('url', '')}\n"
+        f"Information: {item.get('content', '')[:1200]}"
+        for item in research_sources
+    ]
+)
+
+youtube_prompt += f"""
+
+RESEARCH MATERIAL FROM TAVILY:
+
+{research_data.get('answer', '')}
+
+SOURCE DETAILS:
+{research_context}
+
+IMPORTANT:
+Use this research to support factual claims.
+Include the actual source URLs in the final report.
+Do not invent sources or citations.
+If research is insufficient, clearly say so.
+"""
+
+youtube_result = ask_gemini(youtube_prompt)
 
             st.success("Your YouTube content is ready!")
             st.markdown(youtube_result)
