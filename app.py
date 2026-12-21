@@ -290,9 +290,8 @@ Make the final output detailed, professional and useful
 to someone producing a real YouTube video.
 """
 
-                try:
+                        try:
             with st.spinner("Creating your YouTube content..."):
-
                 research_data = research_topic(f"{niche}: {video_topic}")
 
                 research_sources = research_data.get("results", [])
