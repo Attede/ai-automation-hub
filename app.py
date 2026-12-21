@@ -105,9 +105,7 @@ if st.button("Generate with AI"):
 st.divider()
 st.header("🎬 YouTube Content Generator")
 
-st.write(
-    "Create original content for your faceless YouTube channel."
-)
+st.write("Create original, researched content for your faceless YouTube channel.")
 
 niche = st.selectbox(
     "Choose your YouTube niche",
@@ -155,144 +153,12 @@ video_tone = st.selectbox(
 if st.button("🚀 Generate YouTube Content"):
     if video_topic.strip():
 
-        youtube_prompt = f"""
-Act as a professional YouTube documentary producer,
-research analyst, scriptwriter and content strategist.
+        try:
+            with st.spinner("Researching your topic..."):
 
-Your task is to create an original, high-quality,
-production-ready YouTube package.
-
-VIDEO INFORMATION:
-Niche: {niche}
-Topic: {video_topic}
-Target Length: {video_length}
-Style: {video_tone}
-
-STRICT QUALITY CONTROL RULES:
-
-1. FACTUAL ACCURACY
-- Never invent statistics, research, studies or quotations.
-- Never fabricate source names, URLs or references.
-- Distinguish established facts from opinions and assumptions.
-- Flag claims that require independent verification.
-- Avoid presenting outdated information as current.
-- Never promise guaranteed financial or business results.
-
-2. RESEARCH TRANSPARENCY
-- Identify important factual claims requiring research.
-- Provide real source URLs only when you can confidently
-  identify them.
-- Never pretend you accessed a source you did not access.
-- If you cannot verify a claim, label it UNVERIFIED.
-- Recommend authoritative sources for further checking.
-
-3. ORIGINALITY
-- Write original narration.
-- Avoid generic AI introductions and repetitive phrases.
-- Use natural, engaging human-like language.
-- Include practical examples and meaningful explanations.
-- Avoid copying existing creators or scripts.
-
-4. AUDIENCE RETENTION
-- Start with an attention-grabbing hook.
-- Create curiosity without misleading viewers.
-- Use storytelling and smooth transitions.
-- Give viewers a reason to continue watching.
-- Avoid unnecessary repetition and filler.
-
-5. FACELESS VIDEO REQUIREMENTS
-- Assume the creator never appears on camera.
-- Do not recommend talking-head or presenter footage.
-- Suggest stock footage, screen recordings, animations,
-  graphics, maps and AI-generated visuals where suitable.
-- Make every visual suggestion practical for beginners.
-
-6. SCRIPT LENGTH
-Use realistic narration speeds of approximately
-130-150 spoken words per minute.
-
-Target approximately:
-- Under 60 seconds: 80-140 words.
-- 3-5 minutes: 390-750 words.
-- 5-10 minutes: 650-1,400 words.
-- 10-15 minutes: 1,300-2,100 words.
-- 15-20 minutes: 1,950-2,800 words.
-
-Prioritize the selected duration.
-Include the estimated narration word count.
-
-GENERATE THESE SECTIONS:
-
-SECTION 1: THREE VIDEO TITLES
-Create compelling, accurate and searchable titles.
-
-SECTION 2: OPENING HOOK
-Write a powerful opening that captures attention
-within the first 15-30 seconds.
-
-SECTION 3: COMPLETE VIDEO SCRIPT
-Include:
-- Introduction.
-- Detailed main sections.
-- Practical examples.
-- Smooth transitions.
-- Conclusion and call to action.
-
-SECTION 4: FACELESS VISUAL DIRECTION
-Break the video into scenes.
-For each scene provide:
-- Timestamp.
-- Narration.
-- Recommended footage or image.
-- On-screen text.
-- Editing suggestions.
-
-SECTION 5: EDITING AND AUDIO GUIDE
-Recommend:
-- Background music.
-- Sound effects.
-- Transitions.
-- Caption styles.
-- Visual effects.
-
-SECTION 6: YOUTUBE DESCRIPTION
-Write an engaging, searchable description.
-Include relevant keywords naturally.
-
-SECTION 7: FIFTEEN VIDEO TAGS
-Provide relevant search tags.
-
-SECTION 8: THREE THUMBNAIL CONCEPTS
-Describe the visual composition and thumbnail text.
-
-SECTION 9: FACT-CHECKING REPORT
-List factual claims that need verification.
-Identify potential inaccuracies and misleading statements.
-Recommend trustworthy sources to consult.
-Never invent citations.
-
-SECTION 10: COPYRIGHT AND PRODUCTION NOTES
-Identify footage, images and music that require
-proper licensing or permission.
-Recommend legally usable visual resources.
-
-FINAL QUALITY CHECK:
-Before presenting the result, check that:
-- The script matches the requested duration.
-- The narration sounds natural.
-- The content is original.
-- The video can be produced without showing a face.
-- Unsupported claims are clearly flagged.
-- The visuals match the narration.
-- No earnings or results are guaranteed.
-
-Make the final output detailed, professional and useful
-to someone producing a real YouTube video.
-"""
-
-  try:
-            with st.spinner("Creating your YouTube content..."):
-                research_data = research_topic(f"{niche}: {video_topic}")
+                research_data = research_topic(
+                    f"{niche}: {video_topic}"
+                )
 
                 research_sources = research_data.get("results", [])
 
@@ -305,25 +171,64 @@ to someone producing a real YouTube video.
                     ]
                 )
 
-                youtube_prompt += f"""
+            youtube_prompt = f"""
+Act as a professional YouTube documentary producer,
+research analyst, scriptwriter and content strategist.
 
-RESEARCH MATERIAL FROM TAVILY:
+VIDEO INFORMATION:
+Niche: {niche}
+Topic: {video_topic}
+Target Length: {video_length}
+Style: {video_tone}
 
+RESEARCH SUMMARY:
 {research_data.get('answer', '')}
 
-SOURCE DETAILS:
+RESEARCH SOURCES:
 {research_context}
 
-IMPORTANT:
-Use this research to support factual claims.
-Include the actual source URLs in the final report.
-Do not invent sources or citations.
-If research is insufficient, clearly say so.
+RESEARCH RULES:
+- Use the supplied research to support factual claims.
+- Include actual source URLs.
+- Never invent statistics, quotations or sources.
+- Clearly identify unsupported or uncertain claims.
+- Distinguish facts from opinions.
+- Do not guarantee financial or business results.
+- If research is insufficient, say so.
+
+CONTENT REQUIREMENTS:
+
+1. Create three compelling YouTube titles.
+2. Write an attention-grabbing opening hook.
+3. Write a complete, original video script.
+4. Include practical examples and smooth transitions.
+5. Create detailed faceless visual directions.
+6. Include scene timestamps, narration and on-screen text.
+7. Recommend editing techniques, music and sound effects.
+8. Write an SEO-friendly YouTube description.
+9. Provide fifteen relevant video tags.
+10. Create three thumbnail concepts.
+11. Include a fact-checking report with source URLs.
+12. Include copyright and production recommendations.
+
+SCRIPT QUALITY:
+- Match the requested video duration.
+- Use natural, engaging narration.
+- Avoid repetitive AI-sounding language.
+- Never recommend talking-head footage.
+- Make visual suggestions practical for beginners.
+- Flag claims that need further verification.
+
+Make the final output detailed, professional
+and useful to someone producing a real YouTube video.
 """
+
+            with st.spinner("Creating your YouTube content..."):
 
                 youtube_result = ask_gemini(youtube_prompt)
 
             st.success("Your YouTube content is ready!")
+
             st.markdown(youtube_result)
 
             st.download_button(
@@ -334,7 +239,7 @@ If research is insufficient, clearly say so.
             )
 
         except Exception as e:
-            st.error(str(e))
+            st.error(f"Generation error: {e}")
 
     else:
         st.warning("Please enter a video topic.")
