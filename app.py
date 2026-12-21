@@ -1,5 +1,6 @@
 import streamlit as st
 import json
+from google import genai
 
 st.set_page_config(
     page_title="AI Automation Hub",
@@ -7,16 +8,48 @@ st.set_page_config(
 )
 
 st.title("🤖 AI Automation Hub")
-st.subheader("Your personal workflow builder")
+st.subheader("Your intelligent AI assistant")
 
-st.write(
-    "Create, organize and manage automated workflows."
+# Connect to Gemini
+try:
+    client = genai.Client(
+        api_key=st.secrets["GEMINI_API_KEY"]
+    )
+    ai_ready = True
+except Exception:
+    ai_ready = False
+
+# AI Assistant
+st.header("✨ AI Assistant")
+
+prompt = st.text_area(
+    "What would you like AI to help you with?",
+    placeholder="Example: Give me 10 YouTube video ideas..."
 )
+
+if st.button("Generate with AI"):
+    if not ai_ready:
+        st.error("AI connection unavailable. Check your API settings.")
+    elif prompt:
+        with st.spinner("Gemini is thinking..."):
+            try:
+                response = client.models.generate_content(
+                    model="gemini-2.5-flash",
+                    contents=prompt
+                )
+                st.markdown(response.text)
+
+            except Exception as e:
+                st.error(f"Something went wrong: {e}")
+    else:
+        st.warning("Please enter a request.")
+
+# Workflow Builder
+st.divider()
+st.header("⚙️ Workflow Builder")
 
 if "workflows" not in st.session_state:
     st.session_state.workflows = []
-
-st.header("Create a New Workflow")
 
 name = st.text_input("Workflow Name")
 
@@ -45,11 +78,9 @@ if st.button("Create Workflow"):
         }
 
         st.session_state.workflows.append(workflow)
-
         st.success("Workflow created successfully!")
-
     else:
-        st.warning("Please enter a name and select an action.")
+        st.warning("Enter a name and select an action.")
 
 st.header("Your Workflows")
 
