@@ -134,91 +134,138 @@ if st.button("🚀 Generate YouTube Content"):
     if video_topic.strip():
 
         youtube_prompt = f"""
-Act as a professional YouTube content strategist,
-documentary scriptwriter, researcher and video producer.
+Act as a professional YouTube documentary producer,
+research analyst, scriptwriter and content strategist.
 
-Your job is to create a high-quality, original YouTube
-video package that is genuinely useful for real production.
+Your task is to create an original, high-quality,
+production-ready YouTube package.
 
-VIDEO DETAILS:
+VIDEO INFORMATION:
 Niche: {niche}
 Topic: {video_topic}
 Target Length: {video_length}
 Style: {video_tone}
 
-IMPORTANT QUALITY RULES:
+STRICT QUALITY CONTROL RULES:
 
-1. ORIGINALITY
-- Create original scripts, not generic AI-sounding content.
-- Avoid repetitive introductions and unnecessary filler.
-- Use natural, conversational narration.
-- Make the content interesting enough to keep viewers watching.
+1. FACTUAL ACCURACY
+- Never invent statistics, research, studies or quotations.
+- Never fabricate source names, URLs or references.
+- Distinguish established facts from opinions and assumptions.
+- Flag claims that require independent verification.
+- Avoid presenting outdated information as current.
+- Never promise guaranteed financial or business results.
 
-2. ACCURACY
-- Never invent statistics, facts, quotes or research.
-- Never present assumptions as confirmed facts.
-- Do not promise guaranteed earnings or results.
-- Clearly identify information that needs verification.
-- If reliable sources are unavailable, say so.
+2. RESEARCH TRANSPARENCY
+- Identify important factual claims requiring research.
+- Provide real source URLs only when you can confidently
+  identify them.
+- Never pretend you accessed a source you did not access.
+- If you cannot verify a claim, label it UNVERIFIED.
+- Recommend authoritative sources for further checking.
 
-3. AUDIENCE RETENTION
-- Start with a powerful opening hook.
-- Build curiosity throughout the video.
-- Use storytelling, examples and smooth transitions.
-- Avoid unnecessarily repeating information.
-- End with a natural call to action.
+3. ORIGINALITY
+- Write original narration.
+- Avoid generic AI introductions and repetitive phrases.
+- Use natural, engaging human-like language.
+- Include practical examples and meaningful explanations.
+- Avoid copying existing creators or scripts.
 
-GENERATE THE FOLLOWING:
+4. AUDIENCE RETENTION
+- Start with an attention-grabbing hook.
+- Create curiosity without misleading viewers.
+- Use storytelling and smooth transitions.
+- Give viewers a reason to continue watching.
+- Avoid unnecessary repetition and filler.
 
-SECTION 1: VIDEO TITLES
-Create three compelling titles that are interesting,
-accurate and relevant to the topic.
+5. FACELESS VIDEO REQUIREMENTS
+- Assume the creator never appears on camera.
+- Do not recommend talking-head or presenter footage.
+- Suggest stock footage, screen recordings, animations,
+  graphics, maps and AI-generated visuals where suitable.
+- Make every visual suggestion practical for beginners.
 
-SECTION 2: VIDEO HOOK
-Write an engaging opening that captures attention
-within the first 15–30 seconds.
+6. SCRIPT LENGTH
+Use realistic narration speeds of approximately
+130-150 spoken words per minute.
+
+Target approximately:
+- Under 60 seconds: 80-140 words.
+- 3-5 minutes: 390-750 words.
+- 5-10 minutes: 650-1,400 words.
+- 10-15 minutes: 1,300-2,100 words.
+- 15-20 minutes: 1,950-2,800 words.
+
+Prioritize the selected duration.
+Include the estimated narration word count.
+
+GENERATE THESE SECTIONS:
+
+SECTION 1: THREE VIDEO TITLES
+Create compelling, accurate and searchable titles.
+
+SECTION 2: OPENING HOOK
+Write a powerful opening that captures attention
+within the first 15-30 seconds.
 
 SECTION 3: COMPLETE VIDEO SCRIPT
-Write a detailed narration suitable for the selected
-video length.
-
 Include:
-- A strong introduction.
-- Well-developed main sections.
+- Introduction.
+- Detailed main sections.
 - Practical examples.
 - Smooth transitions.
-- A memorable conclusion.
+- Conclusion and call to action.
 
-SECTION 4: VISUAL DIRECTION
-Suggest suitable footage, screen recordings, images
-and animations for the different parts of the video.
+SECTION 4: FACELESS VISUAL DIRECTION
+Break the video into scenes.
+For each scene provide:
+- Timestamp.
+- Narration.
+- Recommended footage or image.
+- On-screen text.
+- Editing suggestions.
 
-SECTION 5: EDITING GUIDANCE
-Recommend captions, transitions, sound effects,
-background music and important editing moments.
+SECTION 5: EDITING AND AUDIO GUIDE
+Recommend:
+- Background music.
+- Sound effects.
+- Transitions.
+- Caption styles.
+- Visual effects.
 
 SECTION 6: YOUTUBE DESCRIPTION
-Write a natural, searchable video description.
-Include relevant keywords without keyword stuffing.
+Write an engaging, searchable description.
+Include relevant keywords naturally.
 
-SECTION 7: VIDEO TAGS
-Generate 15 relevant YouTube tags.
+SECTION 7: FIFTEEN VIDEO TAGS
+Provide relevant search tags.
 
-SECTION 8: THUMBNAIL IDEAS
-Provide three clickable thumbnail concepts.
-Include suggested text and visual composition.
+SECTION 8: THREE THUMBNAIL CONCEPTS
+Describe the visual composition and thumbnail text.
 
-SECTION 9: FACT-CHECKING NOTES
-List important claims, statistics, prices or product
-features that should be independently verified before
-publishing.
+SECTION 9: FACT-CHECKING REPORT
+List factual claims that need verification.
+Identify potential inaccuracies and misleading statements.
+Recommend trustworthy sources to consult.
+Never invent citations.
 
-FINAL REQUIREMENTS:
-- Make the output practical and production-ready.
-- Avoid exaggerated claims and misleading clickbait.
-- Do not copy existing creators.
-- Prioritize audience value over unnecessary length.
-- Make every section clear and professionally organized.
+SECTION 10: COPYRIGHT AND PRODUCTION NOTES
+Identify footage, images and music that require
+proper licensing or permission.
+Recommend legally usable visual resources.
+
+FINAL QUALITY CHECK:
+Before presenting the result, check that:
+- The script matches the requested duration.
+- The narration sounds natural.
+- The content is original.
+- The video can be produced without showing a face.
+- Unsupported claims are clearly flagged.
+- The visuals match the narration.
+- No earnings or results are guaranteed.
+
+Make the final output detailed, professional and useful
+to someone producing a real YouTube video.
 """
 
         try:
