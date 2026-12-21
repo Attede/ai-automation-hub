@@ -134,31 +134,92 @@ if st.button("🚀 Generate YouTube Content"):
     if video_topic.strip():
 
         youtube_prompt = f"""
-        Act as an experienced YouTube content strategist.
+Act as a professional YouTube content strategist,
+documentary scriptwriter, researcher and video producer.
 
-        Create an original YouTube video package.
+Your job is to create a high-quality, original YouTube
+video package that is genuinely useful for real production.
 
-        NICHE: {niche}
-        TOPIC: {video_topic}
-        VIDEO LENGTH: {video_length}
-        STYLE: {video_tone}
+VIDEO DETAILS:
+Niche: {niche}
+Topic: {video_topic}
+Target Length: {video_length}
+Style: {video_tone}
 
-        Generate the following:
+IMPORTANT QUALITY RULES:
 
-        1. Three clickable YouTube video titles.
-        2. A compelling opening hook.
-        3. A complete original video script suitable for
-           the selected video length.
-        4. Visual suggestions for a faceless video.
-        5. A suitable closing and call to action.
-        6. An SEO-friendly YouTube description.
-        7. Fifteen relevant YouTube tags.
-        8. Three thumbnail text ideas.
+1. ORIGINALITY
+- Create original scripts, not generic AI-sounding content.
+- Avoid repetitive introductions and unnecessary filler.
+- Use natural, conversational narration.
+- Make the content interesting enough to keep viewers watching.
 
-        Make the script engaging, informative and natural.
-        Avoid fabricated facts and unsupported statistics.
-        Do not copy existing YouTube scripts.
-        """
+2. ACCURACY
+- Never invent statistics, facts, quotes or research.
+- Never present assumptions as confirmed facts.
+- Do not promise guaranteed earnings or results.
+- Clearly identify information that needs verification.
+- If reliable sources are unavailable, say so.
+
+3. AUDIENCE RETENTION
+- Start with a powerful opening hook.
+- Build curiosity throughout the video.
+- Use storytelling, examples and smooth transitions.
+- Avoid unnecessarily repeating information.
+- End with a natural call to action.
+
+GENERATE THE FOLLOWING:
+
+SECTION 1: VIDEO TITLES
+Create three compelling titles that are interesting,
+accurate and relevant to the topic.
+
+SECTION 2: VIDEO HOOK
+Write an engaging opening that captures attention
+within the first 15–30 seconds.
+
+SECTION 3: COMPLETE VIDEO SCRIPT
+Write a detailed narration suitable for the selected
+video length.
+
+Include:
+- A strong introduction.
+- Well-developed main sections.
+- Practical examples.
+- Smooth transitions.
+- A memorable conclusion.
+
+SECTION 4: VISUAL DIRECTION
+Suggest suitable footage, screen recordings, images
+and animations for the different parts of the video.
+
+SECTION 5: EDITING GUIDANCE
+Recommend captions, transitions, sound effects,
+background music and important editing moments.
+
+SECTION 6: YOUTUBE DESCRIPTION
+Write a natural, searchable video description.
+Include relevant keywords without keyword stuffing.
+
+SECTION 7: VIDEO TAGS
+Generate 15 relevant YouTube tags.
+
+SECTION 8: THUMBNAIL IDEAS
+Provide three clickable thumbnail concepts.
+Include suggested text and visual composition.
+
+SECTION 9: FACT-CHECKING NOTES
+List important claims, statistics, prices or product
+features that should be independently verified before
+publishing.
+
+FINAL REQUIREMENTS:
+- Make the output practical and production-ready.
+- Avoid exaggerated claims and misleading clickbait.
+- Do not copy existing creators.
+- Prioritize audience value over unnecessary length.
+- Make every section clear and professionally organized.
+"""
 
         try:
             with st.spinner("Creating your YouTube content..."):
