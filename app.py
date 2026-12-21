@@ -79,7 +79,106 @@ if st.button("Generate with AI"):
     else:
         st.warning("Please enter a request.")
 
+# YouTube Content Generator
+st.divider()
+st.header("🎬 YouTube Content Generator")
 
+st.write(
+    "Create original content for your faceless YouTube channel."
+)
+
+niche = st.selectbox(
+    "Choose your YouTube niche",
+    [
+        "Personal Finance",
+        "AI and Technology",
+        "Business and Entrepreneurship",
+        "Psychology",
+        "History",
+        "True Crime",
+        "Luxury Lifestyle",
+        "Geography",
+        "Quiz and Trivia",
+        "Book Summaries"
+    ]
+)
+
+video_topic = st.text_input(
+    "Enter your video topic",
+    placeholder="Example: 7 habits that make people successful"
+)
+
+video_length = st.selectbox(
+    "Choose video length",
+    [
+        "YouTube Short (under 60 seconds)",
+        "3–5 minutes",
+        "5–10 minutes",
+        "10–15 minutes",
+        "15–20 minutes"
+    ]
+)
+
+video_tone = st.selectbox(
+    "Choose your video style",
+    [
+        "Educational",
+        "Storytelling",
+        "Engaging and entertaining",
+        "Professional",
+        "Suspenseful"
+    ]
+)
+
+if st.button("🚀 Generate YouTube Content"):
+    if video_topic.strip():
+
+        youtube_prompt = f"""
+        Act as an experienced YouTube content strategist.
+
+        Create an original YouTube video package.
+
+        NICHE: {niche}
+        TOPIC: {video_topic}
+        VIDEO LENGTH: {video_length}
+        STYLE: {video_tone}
+
+        Generate the following:
+
+        1. Three clickable YouTube video titles.
+        2. A compelling opening hook.
+        3. A complete original video script suitable for
+           the selected video length.
+        4. Visual suggestions for a faceless video.
+        5. A suitable closing and call to action.
+        6. An SEO-friendly YouTube description.
+        7. Fifteen relevant YouTube tags.
+        8. Three thumbnail text ideas.
+
+        Make the script engaging, informative and natural.
+        Avoid fabricated facts and unsupported statistics.
+        Do not copy existing YouTube scripts.
+        """
+
+        try:
+            with st.spinner("Creating your YouTube content..."):
+                youtube_result = ask_gemini(youtube_prompt)
+
+            st.success("Your YouTube content is ready!")
+            st.markdown(youtube_result)
+
+            st.download_button(
+                "📥 Download Your Content",
+                data=youtube_result,
+                file_name="youtube_content.txt",
+                mime="text/plain"
+            )
+
+        except Exception as e:
+            st.error(str(e))
+
+    else:
+        st.warning("Please enter a video topic.")
 # Workflow Builder
 st.divider()
 st.header("⚙️ Workflow Builder")
