@@ -243,6 +243,196 @@ and useful to someone producing a real YouTube video.
 
     else:
         st.warning("Please enter a video topic.")
+        # Faceless Video Production Assistant
+st.divider()
+st.header("🎥 Faceless Video Production Assistant")
+
+st.write(
+    "Turn your finished YouTube script into a detailed, "
+    "scene-by-scene video production guide."
+)
+
+production_script = st.text_area(
+    "Paste your complete YouTube script",
+    height=300,
+    placeholder="Paste your finished YouTube narration here..."
+)
+
+production_style = st.selectbox(
+    "Choose your visual style",
+    [
+        "Documentary and cinematic",
+        "Modern motion graphics",
+        "Stock-footage based",
+        "Minimalist educational",
+        "Mixed visuals"
+    ]
+)
+
+editing_app = st.selectbox(
+    "Choose your editing software",
+    [
+        "CapCut",
+        "DaVinci Resolve",
+        "Adobe Premiere Pro",
+        "Any editor"
+    ]
+)
+
+if st.button("🎬 Build Video Production Plan"):
+
+    if production_script.strip():
+
+        production_prompt = f"""
+Act as a senior faceless YouTube video producer,
+professional storyboard artist, visual researcher
+and experienced video editor.
+
+Your task is to transform the supplied YouTube script
+into a complete, practical video production blueprint.
+
+SCRIPT:
+{production_script}
+
+VISUAL STYLE:
+{production_style}
+
+EDITING SOFTWARE:
+{editing_app}
+
+IMPORTANT SCRIPT RULES:
+- Use the supplied script as your source.
+- Preserve the exact narration wording.
+- Do not rewrite, shorten or invent narration.
+- Do not introduce new factual claims.
+- Divide the script into logical scenes.
+- Estimate the total runtime using approximately
+  130–150 spoken words per minute.
+- Do not artificially stretch the video.
+- Make every visual recommendation relevant to
+  the narration being spoken.
+
+CREATE THE FOLLOWING:
+
+1. VIDEO OVERVIEW
+Explain the video's visual direction, pacing,
+atmosphere and overall production approach.
+
+2. SCENE-BY-SCENE STORYBOARD
+
+For every scene, provide:
+
+- Scene number and title.
+- Estimated start time and duration.
+- Exact narration segment copied from the script.
+- Detailed visual description.
+- Recommended stock footage.
+- Specific stock-footage search phrases.
+- AI image-generation prompt where useful.
+- On-screen text and captions.
+- Camera movement or visual animation.
+- Recommended transitions.
+- Background music and sound effects.
+- Practical editing instructions.
+
+3. VISUAL ASSET CHECKLIST
+
+List the footage, images, icons, graphics,
+backgrounds and other assets needed.
+
+Group them by scene.
+
+4. MUSIC AND SOUND DESIGN
+
+Recommend:
+- Background music style.
+- Where music should change.
+- Important sound effects.
+- Where silence or reduced music would
+  improve the storytelling.
+
+Do not recommend copyrighted music without
+proper licensing.
+
+5. EDITING WORKFLOW
+
+Give beginner-friendly, step-by-step instructions
+for assembling the video in {editing_app}.
+
+Explain:
+- Importing footage.
+- Arranging scenes.
+- Adding narration.
+- Adding captions.
+- Adding transitions.
+- Adding music and sound effects.
+- Adjusting timing.
+- Exporting the finished video.
+
+Make the instructions practical and easy to follow.
+
+6. PRODUCTION CHECKLIST
+
+Create a checklist covering everything needed
+before, during and after editing.
+
+7. FINAL QUALITY CONTROL
+
+Explain how to check:
+- Narration and visuals synchronization.
+- Audio quality.
+- Caption accuracy.
+- Scene continuity.
+- Pacing.
+- Video resolution.
+- Copyright and licensing.
+
+OUTPUT REQUIREMENTS:
+- Be detailed and professional.
+- Organize everything with clear headings.
+- Use tables where they improve readability.
+- Make recommendations realistic for a beginner.
+- Avoid vague suggestions such as "add relevant footage."
+- Give specific visual ideas and search phrases.
+- Keep the narration faithful to the supplied script.
+- Make the final production plan usable without
+  requiring the user to hire a professional editor.
+
+If the script is too short or too long for the
+estimated runtime, explain that clearly.
+"""
+
+        try:
+            with st.spinner(
+                "Creating your scene-by-scene production plan..."
+            ):
+
+                production_result = ask_gemini(
+                    production_prompt
+                )
+
+            st.success(
+                "Your video production plan is ready!"
+            )
+
+            st.markdown(production_result)
+
+            st.download_button(
+                "📥 Download Production Plan",
+                data=production_result,
+                file_name="faceless_video_production_plan.txt",
+                mime="text/plain"
+            )
+
+        except Exception as e:
+            st.error(
+                f"Production plan error: {e}"
+            )
+
+    else:
+        st.warning(
+            "Please paste your YouTube script first."
+        )
 # Workflow Builder
 st.divider()
 st.header("⚙️ Workflow Builder")
