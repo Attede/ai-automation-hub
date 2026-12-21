@@ -56,7 +56,29 @@ def ask_gemini(prompt):
 
     return result["candidates"][0]["content"]["parts"][0]["text"]
 
+# Tavily Research Engine
+def research_topic(topic):
+    api_key = st.secrets["TAVILY_API_KEY"]
 
+    url = "https://api.tavily.com/search"
+
+    payload = {
+        "api_key": api_key,
+        "query": topic,
+        "search_depth": "basic",
+        "max_results": 5,
+        "include_answer": True
+    }
+
+    response = requests.post(
+        url,
+        json=payload,
+        timeout=60
+    )
+
+    response.raise_for_status()
+
+    return response.json()
 # AI Assistant
 st.header("✨ AI Assistant")
 
